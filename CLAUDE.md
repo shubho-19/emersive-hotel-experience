@@ -1,0 +1,81 @@
+﻿# Emersive Hotel Experience
+
+## Product brief
+
+Build a fictional premium hotel booking experience. The visual direction is minimal; the building and rooms should feel realistic, while the overall experience feels cinematic and refined. The website combines interactive 3D scenes with a short scroll-led introduction. Booking and availability are simulated.
+
+The hotel has 35 floors. Exactly three rooms are vacant and selectable; every other room is occupied:
+
+| Floor | Room | Type | View |
+| --- | --- | --- | --- |
+| 12 | 1208 | Deluxe King | City |
+| 21 | 2106 | Premium King | Skyline |
+| 32 | 3203 | Executive Suite | Panoramic |
+
+The journey is: discover the exterior, select one of the three rooms, enter through a cinematic walkthrough, explore the room and balcony view, then complete a simulated booking through a laptop-style transition.
+
+## Project boundaries
+
+- This folder is the project root. Do not create a second project folder or nest the application in another directory.
+- Keep the hotel fictional. Do not add real hotel branding or claim a real reservation has been made.
+- Use local sample data only. Do not connect booking, inventory, payment, or analytics services.
+- The booking flow must be clearly labelled as a demo. Do not request or store card details.
+- Keep all three available rooms and their details in one typed source of truth.
+- Use real HTML controls for room selection and booking. Every 3D action must have a keyboard-accessible equivalent.
+- Respect reduced-motion preferences and provide a usable non-3D fallback.
+- Record the licence and source for every external model, texture, font, or sound before adding it.
+- Do not add, remove, or replace project files without checking the current folder first.
+
+## Suggested technical direction
+
+For the first implementation, prefer Vite, strict TypeScript, three.js, GSAP with ScrollTrigger, and camera-controls. Keep the UI in semantic HTML and CSS, separate from the WebGL canvas. Use one application state model to coordinate the camera, scene, room selection, and booking steps. Avoid adding a UI framework or runtime dependency unless a concrete need is demonstrated.
+
+## Experience and rendering rules
+
+- Keep the interface quiet so the hotel remains the focus.
+- Use one camera controller at a time. Hand off explicitly between the introductory scroll, cinematic timeline, and user orbit controls.
+- Build repeated tower details from shared or instanced geometry.
+- Load room interiors only when needed and show loading progress.
+- On unsupported or lost WebGL, retain the room list and a static visual fallback.
+- Keep scene changes interruptible and let visitors skip cinematic movement.
+
+## Working cadence
+
+Before implementation, inspect the current files and explain the proposed changes. Work in small, reviewable phases. For this project, the first code phase should cover the app foundation, exterior tower, three-room selection, and baseline accessibility/performance only. Stop after presenting that work plan and wait for approval before coding. Later phases also require approval before they begin.
+
+## Skill routing and recommended stack
+
+Use the project skills already in `.claude/skills/` as the source of truth for the 3D experience: `3d-scene-builder` for scene structure and interactions, `cinematic-animation` for camera and scroll choreography, and `3d-performance-optimisation` for rendering budgets, asset loading, and cleanup. Read only the relevant skills for each task.
+
+Use optional design and engineering skills selectively; do not ask every skill to redesign the same UI. Treat this project brief and existing project skills as authoritative if external skill advice conflicts with them.
+
+- **Art direction and initial UX:** `ui-ux-pro-max` for the design system and interaction patterns; `design-taste-frontend` for reference-led art direction; adapt its hotel guidance to this project's intentional, restrained 3D journey rather than applying generic company-site assumptions.
+- **Animation design and review:** Emil Kowalski skills (`animate`, `choreograph`, `review-animations`, `animation-performance`, and `remove-animations`) when planning or reviewing motion. Preserve the camera-ownership and reduced-motion rules in `cinematic-animation`.
+- **Visual critique:** Impeccable to refine hierarchy, typography, spacing, and interaction polish after a section exists. Hallmark is an optional anti-generic-design review; use its audit/review ideas, but do not replace this 3D React app with its standalone HTML starter workflow.
+- **Implementation:** Vercel `vercel-react-best-practices` for React/Next.js implementation and performance; `web-design-guidelines` for accessibility and UX review; `vercel-react-view-transitions` only for route/component transitions that complement, rather than compete with, GSAP camera choreography; `vercel-composition-patterns` for reusable React component APIs.
+- **Engineering discipline:** Ponytail when simplifying a change and reviewing for unnecessary code or dependencies. Keep this project's staged approval cadence and the user's explicit instruction about whether checks should be run.
+- **3D implementation:** Use the existing `3d-scene-builder` and `3d-performance-optimisation` skills. Three.js with React Three Fiber and Drei is the preferred React-based 3D path. Use Blender-authored, optimized GLB/GLTF assets, loaded on demand with clear progress and licensed-source records.
+
+### Stack selection
+
+No application/package manifest exists yet. At the first approved app-foundation phase, choose one framework and record the choice before installing dependencies. The existing project direction favors Vite with strict TypeScript, so retain that as the default unless a concrete routing or rendering need justifies Next.js with React; Three.js through React Three Fiber and Drei; GSAP with ScrollTrigger for authored camera/scroll sequences; Motion for restrained DOM/UI transitions; Theatre.js only if a visual timeline materially helps art direction; Tailwind only if it fits the selected UI structure; Playwright for browser-level checks when requested; and Vercel as a deployment option. Blender is an authoring tool, not a runtime dependency.
+
+If the existing project direction is deliberately kept on Vite, retain Vite rather than migrating just to match this recommendation; the same React, Three.js/R3F, Drei, GSAP, Motion, asset, accessibility, and performance principles apply. Do not install any runtime or development dependency until the app framework is selected and its package setup is inspected. Do not add deployment configuration or publish anything without an explicit request.
+
+**Recorded stack decision (Phase 1, approved 2026-12-02):** Vite + strict TypeScript + React + React Three Fiber, with selective Drei imports (Drei `CameraControls` wraps camera-controls). No Next.js, Tailwind, or global store; app state is a React reducer + context. GSAP/ScrollTrigger is deferred to the scroll-intro phase. Façade assumption: 10 rooms per floor (`ROOMS_PER_FLOOR` in `src/data/building.ts`). Typography: system font stack.
+
+### Experience, motion, performance, and access
+
+- Keep the interface minimal, premium, cinematic, and grounded in realistic architecture and interiors. Favor believable scale, material response, lighting, and considered composition over decorative effects.
+- Keep navigation, room details, availability, and booking controls in semantic HTML. 3D interactions supplement equivalent keyboard-operable controls; never make the canvas the only way to use the experience.
+- Keep motion purposeful, brief, interruptible, and skippable. Respect `prefers-reduced-motion`, avoid scroll/gesture conflicts, and offer a useful static or non-3D fallback.
+- Preserve clear loading, error, occupied, selected, focus, and booking-demo states. Never imply a real reservation or collect payment details.
+- Load heavy scenes on demand; reuse/instance repeated geometry; compress appropriately sized textures and GLB/GLTF assets; cap pixel ratio; avoid continuous rendering while idle; dispose GPU resources and listeners on scene changes. Measure before optimizing and report observed limits rather than claiming unverified performance.
+- Keep modules and components reusable where repetition or separate responsibilities justify them. Maintain one typed source of truth for room inventory and coordinated application/scene state. Avoid speculative abstractions and dependencies.
+- Use Playwright or other checks only when the user requests verification or the approved phase calls for it. Report what was and was not checked.
+
+
+## Skill availability
+Before invoking or relying on an optional external skill, confirm its skill folder exists under .claude/skills/. If it is not installed, use the project guidance and available project skills, and do not claim the external skill was applied. Setup instructions and current install status are in .claude/skills/INSTALL.md.
+
+

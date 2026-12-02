@@ -1,0 +1,431 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--text-xl);
+}
+
+h2 {
+  font-size: var(--text-lg);
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 20;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Header floats over the stage so the tower stays the focus. */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  pointer-events: none;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  letter-spacing: 0.02em;
+}
+
+.demo-note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Layout: stage beside the panel on wide screens, stacked on narrow ones. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-width);
+  height: 100dvh;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  background: var(--color-sky);
+}
+
+.stage-view {
+  position: absolute;
+  inset: 0;
+}
+
+.tower-canvas {
+  position: absolute !important;
+  inset: 0;
+  touch-action: none;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-6);
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+}
+
+.lede,
+.hint {
+  color: var(--color-text-muted);
+}
+
+.hint {
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 767px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  /* On phones the controls sit below the tower instead of covering it. */
+  .stage {
+    display: grid;
+    grid-template-rows: 55dvh auto;
+  }
+
+  .stage-view {
+    position: relative;
+    inset: auto;
+  }
+
+  .panel {
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+    overflow-y: visible;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .site-header {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* Room list */
+.room-list {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.room-list legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+}
+
+.room-list ul {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.room-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.room-option:hover {
+  border-color: var(--color-text-muted);
+}
+
+.room-option:has(input:checked) {
+  border-color: var(--color-accent);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.room-option:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
+
+.room-option input {
+  margin: 0.3rem 0 0;
+  accent-color: var(--color-accent);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.room-option input:focus-visible {
+  outline: none;
+}
+
+.room-option-body {
+  display: grid;
+}
+
+.room-option-title {
+  font-weight: 600;
+}
+
+.room-option-meta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.room-option-state {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.room-option:has(input:checked) .room-option-state {
+  color: var(--color-accent-strong);
+}
+
+/* Details */
+.room-details {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.room-details dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.room-details dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.room-details dt {
+  color: var(--color-text-muted);
+}
+
+.room-details dd {
+  margin: 0;
+}
+
+/* View controls overlay the bottom of the stage. */
+.view-controls {
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.view-controls > *,
+.view-controls [role='group'] {
+  pointer-events: auto;
+}
+
+.view-controls [role='group'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.view-controls button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: rgb(17 19 23 / 0.8);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.view-controls button:hover:not(:disabled) {
+  border-color: var(--color-text-muted);
+}
+
+.view-controls button:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.view-controls button[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+/* 3D labels */
+.tower-label {
+  display: block;
+  padding: 2px 6px;
+  font-size: var(--text-sm);
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: 3px;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.tower-label.is-selected {
+  background: var(--color-text);
+  outline: 2px solid var(--color-accent);
+}
+
+/* Static fallback */
+.static-tower {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  padding: var(--space-8) var(--space-4) 5.5rem;
+}
+
+.static-tower svg {
+  height: 100%;
+  max-width: 100%;
+}
+
+.static-tower figcaption {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.st-body {
+  fill: #3a3c40;
+}
+
+.st-floor {
+  stroke: #4c4f55;
+  stroke-width: 1;
+}
+
+.st-ground {
+  stroke: #6d6a64;
+  stroke-width: 2;
+}
+
+.st-room rect {
+  fill: var(--color-accent);
+  opacity: 0.55;
+}
+
+.st-room line {
+  stroke: var(--color-accent);
+}
+
+.st-room text {
+  fill: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 11px;
+}
+
+.st-room.is-selected rect {
+  opacity: 1;
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+.st-room.is-selected text {
+  font-weight: 700;
+}
+
+/* Phones: controls sit below the tower instead of covering it. */
+@media (max-width: 767px) {
+  .view-controls {
+    position: static;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+
+  .static-tower {
+    padding-bottom: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
